@@ -18,7 +18,7 @@ main folder of the repository. All results of our runs are stored in `results`, 
 | `timing.py` | time per design | yes |
 | `summary.py`, `summary.py all` | tables in `results/summary.md` and `results/summary_all.md` | no |
 | `figures.py verdicts diversity curves gallery` | figures, only `gallery` computes new designs | `gallery` |
-| `diagram.py` | diagram of the design loop | no |
+| `diagram.py compute` | records one design step in `results/diagram.npz` and draws the diagram, without `compute` it only draws | no |
 | `animate.py design` | computes the designs of the animations and stores them in `results/animations.npz` | no |
 | `animate.py opening`, `animate.py sweep` | animations as GIF and MP4 from the stored designs | no |
 

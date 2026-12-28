@@ -38,7 +38,7 @@ def steps():
     yield "tables", "summary_all", ["studies/summary.py", "all"]
     yield "figures", "figures", ["studies/figures.py", "verdicts", "diversity", "curves", "gallery"]
     yield "figures", "animation_designs", ["studies/animate.py", "design"]
-    yield "figures", "diagram", ["studies/diagram.py"]
+    yield "figures", "diagram", ["studies/diagram.py", "compute"]
     yield "figures", "opening", ["studies/animate.py", "opening", "wide", "portrait", "gif"]
     yield "figures", "sweep", ["studies/animate.py", "sweep", "wide", "gif"]
 

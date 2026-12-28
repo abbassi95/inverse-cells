@@ -35,12 +35,13 @@ Details and the cases where the conclusion depends on the selection of the test 
 
 ## Method
 
-![Diagram of the design loop and of the training](figures/architecture.png)
+![Design loop with current cell, proposed update, updated cell and final design, and the training of the generator with an optional discriminator](figures/architecture.png)
 
 A cell has 64 x 64 pixels, repeats in both directions and consists of solid and pores. The pores have 2 % of the conductivity and stiffness of the solid.
 In each step the solver computes the properties of the current cell and the sensitivities, which are the derivatives of the total error with respect to each pixel.
 The cell is then changed in one of two ways: by a gradient step, or by the generator. The generator is a U-Net that receives the cell, the request, the property errors and the
-sensitivities. The discriminator is only used during the training. It compares small patches of the designs with random foams and keeps the shapes similar to them.
+sensitivities. It predicts a change for every pixel of a smooth structure field, not a finished cell. Both changes are applied in the same way: the field is updated and cut into solid and
+pores, and the geometric rules follow. The best solved cell is the final design. The discriminator is optional and only used during the training. It compares small patches of the designs with random foams and keeps the shapes similar to them.
 
 | method | name in the code | start | preparation |
 |---|---|---|---|
