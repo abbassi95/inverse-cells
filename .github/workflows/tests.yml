@@ -44,4 +44,5 @@ jobs:
           inverse-cells demo --port 8140 &
           for i in $(seq 60); do curl -sf http://127.0.0.1:8140/api/info > info.json && break; sleep 1; done
           python -c "import json; assert len(json.load(open('info.json'))['methods']) == 4"
-          curl -sf http://127.0.0.1:8140/ | grep -q "<title>"
+          curl -sf http://127.0.0.1:8140/ -o page.html
+          grep -q "<title>InverseCells" page.html
