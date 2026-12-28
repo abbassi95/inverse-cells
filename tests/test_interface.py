@@ -48,6 +48,7 @@ def test_server():
     r = app.design(dict(targets=dict(k11=dict(value=0.4, mode="equal"), vf=dict(value=0.6, mode="most")), methods=list(LABELS), calls=3,
                         candidates=2, polish=True))
     for m in r["results"]:
+        assert 0 <= m["different"] <= m["valid"] <= 2
         c = m["candidates"][0]
         assert len(c["steps"]) == len(c["errors"]) == 3 and loose(unpack(c["cell"], DEVICE)) < 1e-6
         assert len(app.field(dict(cell=c["cell"], kind="flux"))["data"]) > 4096

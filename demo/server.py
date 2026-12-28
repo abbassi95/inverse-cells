@@ -1,6 +1,7 @@
 """Local demo: set properties, see designed cells. Uses only the standard library and the invcells package.
 
-python demo/server.py [--port 8123] [--device cuda] [--library data/library_small.npz]
+python demo/server.py [--port 8123] [--host 127.0.0.1] [--device cuda] [--library data/library_small.npz]
+or, after the installation: inverse-cells demo
 """
 import argparse
 import base64
@@ -13,18 +14,21 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+HERE = Path(__file__).resolve().parent
+if (HERE.parent / "invcells").is_dir():  # started from a copy of the repository without installation
+    sys.path.insert(0, str(HERE.parent))
 from invcells import CONDITIONS, Generator, Library, Problem, Request, Rules, preset  # noqa: E402
 from invcells.conditions import Conductivity, Permeability, Stiffness  # noqa: E402
-from invcells.presets import LABELS as METHODS  # noqa: E402
-from invcells.rules import distance, enclosed, loose, thin  # noqa: E402
+from invcells.presets import DATA, LABELS as METHODS  # noqa: E402
+from invcells.rules import distance, distinct, enclosed, loose, thin  # noqa: E402
 from invcells.structures import ellipses, struts  # noqa: E402
 
 LABELS = dict(k11="Heat conduction along x", k22="Heat conduction along y", k12="Heat conduction, cross term",
               vf="Solid share", C11="Stiffness along x", C22="Stiffness along y", C12="Lateral coupling", C33="Shear stiffness",
               C13="Shear coupling along x", C23="Shear coupling along y", logK11="Flow permeability along x (log10)",
               logK22="Flow permeability along y (log10)")
+
+VALID, DIFFERENT = 0.10, 0.15  # the same limits as in study S1, see docs/PROTOCOL.md
 
 
 def pack(x):
@@ -93,9 +97,10 @@ class App:
             polish = calls // 3 if q.get("polish") and isinstance(m.run, Generator) else 0
             s = m.design(r, calls, count, problem=H, rules=rules, polish=polish, seed=int(q.get("seed", 0)), keep=True)
             e = torch.stack([h[2] for h in s.history])
-            d = distance(s.cells, s.cells)
+            d, good = distance(s.cells, s.cells), s.cells[s.error <= VALID]
             order = s.error.argsort().tolist()
             out.append(dict(method=key, seconds=s.seconds, calls=calls, spread=(d.sum() / max(count * (count - 1), 1)).item(),
+                            valid=len(good), different=len(distinct(good, DIFFERENT)) if len(good) else 0,
                             candidates=[dict(error=s.error[i].item(), cell=pack(s.cells[i]), values=s.values[i].tolist(),
                                              loose=loose(s.cells[i:i + 1]).item(), thin=thin(s.cells[i:i + 1]).item(),
                                              enclosed=enclosed(s.cells[i:i + 1]).item(),
@@ -148,7 +153,7 @@ def handler(app):
         def do_GET(self):
             path, _, query = self.path.partition("?")
             if path == "/":
-                return self.reply((ROOT / "demo" / "index.html").read_bytes(), "text/html; charset=utf-8")
+                return self.reply((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
             if path == "/api/info":
                 return self.run(app.info)
             if path == "/api/example":
@@ -179,11 +184,12 @@ def handler(app):
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--port", type=int, default=8123)
+    a.add_argument("--host", default="127.0.0.1", help="0.0.0.0 makes the page reachable from other computers")
     a.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    a.add_argument("--library", default=str(ROOT / "data" / "library_small.npz"))
+    a.add_argument("--library", default=str(DATA / "library_small.npz"))
     a = a.parse_args()
     if a.device == "cpu":
         torch.set_num_threads(2)  # faster than many threads for small arrays
     t, app = time.time(), App(a.device, a.library)
-    print(f"ready after {time.time() - t:.0f} s: http://127.0.0.1:{a.port}  ({a.device}, {len(app.library)} library cells)", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", a.port), handler(app)).serve_forever()
+    print(f"ready after {time.time() - t:.0f} s: http://{a.host}:{a.port}  ({a.device}, {len(app.library)} library cells)", flush=True)
+    ThreadingHTTPServer((a.host, a.port), handler(app)).serve_forever()

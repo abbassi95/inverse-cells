@@ -36,9 +36,11 @@ def steps():
     yield "tables", "timing", ["studies/timing.py"]
     yield "tables", "summary", ["studies/summary.py"]
     yield "tables", "summary_all", ["studies/summary.py", "all"]
-    yield "figures", "figures", ["studies/figures.py", "verdicts", "curves", "gallery"]
-    for what in ("passes", "sweep"):
-        yield "figures", what, ["studies/animate.py", what, "general_disc_0"]
+    yield "figures", "figures", ["studies/figures.py", "verdicts", "diversity", "curves", "gallery"]
+    yield "figures", "animation_designs", ["studies/animate.py", "design"]
+    yield "figures", "diagram", ["studies/diagram.py"]
+    yield "figures", "opening", ["studies/animate.py", "opening", "wide", "portrait", "gif"]
+    yield "figures", "sweep", ["studies/animate.py", "sweep", "wide", "gif"]
 
 
 groups = [a for a in sys.argv[1:] if a != "--list"]

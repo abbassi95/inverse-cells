@@ -1,8 +1,10 @@
-"""Command line: inverse-cells design k11=0.45 vf=:0.6 --method library generator_disc, or inverse-cells properties."""
+"""Command line: inverse-cells design k11=0.45 vf=:0.6 --method library generator_disc, inverse-cells properties, or inverse-cells demo."""
 import argparse
+import runpy
+import sys
 import numpy as np
 from .conditions import CONDITIONS
-from .presets import DATA, LABELS, preset
+from .presets import DATA, LABELS, folder, preset
 from .problem import Request
 from .rules import Rules
 from .solvers import DEVICE
@@ -37,9 +39,15 @@ def picture(rows, path, zoom=3, gap=8):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["demo"]:  # the server reads the remaining options itself
+        sys.argv = ["inverse-cells demo", *argv[1:]]
+        runpy.run_path(str(folder("demo") / "server.py"), run_name="__main__")
+        return
     a = argparse.ArgumentParser(prog="inverse-cells", description="Inverse design of periodic two-phase cells")
     sub = a.add_subparsers(dest="command", required=True)
     sub.add_parser("properties", help="names, typical values and spreads of the properties")
+    sub.add_parser("demo", help="starts the interactive page; options: --port, --host, --device, --library")
     d = sub.add_parser("design", help="cells for requested properties", description=parse.__doc__)
     d.add_argument("targets", nargs="+", metavar="name=value")
     d.add_argument("--method", nargs="+", choices=list(LABELS), default=["library", "generator_disc"])

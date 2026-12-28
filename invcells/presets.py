@@ -6,7 +6,15 @@ from .methods import Generator, Optimiser, design
 from .problem import Problem
 from .solvers import DEVICE
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def folder(name):
+    """A folder that lies inside the installed package or, in a copy of the repository, next to it."""
+    here = Path(__file__).resolve().parent
+    return here / name if (here / name).is_dir() else here.parent / name
+
+
+DATA = folder("data")
 LABELS = {"library": "Library + optimisation", "foam": "Foam + optimisation", "generator": "Generator",
           "generator_disc": "Generator with discriminator"}
 WEIGHTS = {"generator": ("general_0", "feedback_0"), "generator_disc": ("general_disc_0", "feedback_disc_0")}

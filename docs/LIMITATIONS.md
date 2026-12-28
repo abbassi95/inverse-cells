@@ -16,6 +16,8 @@ for the generator with discriminator and library and optimisation, ellipses / st
 | same, generator | 13.6 / 15.8 | 10.3 / 15.8 |
 | Different valid cells of 16, 17 calls, library | 14.3 / 12.4 | 12.4 / 10.6 |
 | same, generator | 14.2 / 16.0 | 9.9 / 16.0 |
+| Different valid cells of 16, 9 calls, 3-pixel rule, library | 7.7 / 10.1 | 7.9 / 8.3 |
+| same, generator | 11.8 / 14.4 | 9.5 / 12.0 |
 | Error ratio generator to library, connected, 9 calls | 0.84 / 0.74 | 0.68 / 0.71 |
 | Error ratio, connected, 17 calls | 1.04 / 0.87 | 0.86 / 0.72 |
 | Error ratio, 3-pixel rule, 9 calls | 0.79 / 0.69 | 0.73 / 0.69 |
@@ -26,7 +28,8 @@ for the generator with discriminator and library and optimisation, ellipses / st
 
 Three statements depend on the choice. With all requests, the error at 9 calls with connected cells reaches the threshold of an advantage (20 % on both families),
 which it misses on ellipses in the main tables. The number of different cells at 9 calls has an advantage in the main tables, but only a tie on ellipses with all requests.
-The same holds for the error of requests with ten properties and permeability.
+With the 3-pixel rule this difference on ellipses falls from 52 % to just under 20 %.
+The same change from an advantage to a tie on ellipses holds for the error of requests with ten properties and permeability.
 The other conclusions are the same in both versions. The number of different cells was measured with 48 requests per family, of which 27 and 37 remain.
 
 `studies/sound_requests.py` marks the requests, `results/sound.json` contains the marks, and the stored results contain all requests.

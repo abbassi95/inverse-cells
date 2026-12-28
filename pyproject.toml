@@ -5,21 +5,32 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "inverse-cells"
 version = "0.1.0"
-description = "Physics-guided inverse design of periodic two-phase cells by optimisation and by a trained generator"
+description = "Physics-guided generative design of material microstructures, with conventional optimisation next to it"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Abderrahim Abbassi" }]
+urls = { Repository = "https://github.com/abbassi95/inverse-cells" }
 dependencies = ["torch>=2.1,!=2.16.0", "numpy", "scipy", "pillow"]
 
 [project.optional-dependencies]
-studies = ["matplotlib"]
+studies = ["matplotlib", "imageio-ffmpeg"]
 test = ["pytest"]
 
 [project.scripts]
 inverse-cells = "invcells.cli:main"
 
 [tool.setuptools]
-packages = ["invcells"]
+packages = ["invcells", "invcells.data", "invcells.demo"]
+
+[tool.setuptools.package-dir]
+invcells = "invcells"
+"invcells.data" = "data"
+"invcells.demo" = "demo"
+
+# the wheel contains the files that are in the repository, not the large ones for the studies
+[tool.setuptools.package-data]
+"invcells.data" = ["library_small.npz", "general_0.pt", "general_disc_0.pt", "feedback_0.pt", "feedback_disc_0.pt"]
+"invcells.demo" = ["index.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

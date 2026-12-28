@@ -1,8 +1,49 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Inverse cells: physics-guided inverse design of periodic two-phase cells"
+title: "InverseCells: Physics-Guided Generative Design of Material Microstructures"
+abstract: "Inverse design of periodic two-phase cells for requested heat conduction, stiffness, solid share and permeability, with gradient optimisation and with a trained generator that receives feedback from the physics solver."
 version: 0.1.0
+repository-code: "https://github.com/abbassi95/inverse-cells"
+keywords:
+  - inverse design
+  - microstructures
+  - topology optimisation
+  - generative models
+  - physics-guided machine learning
 authors:
   - family-names: Abbassi
     given-names: Abderrahim
+    orcid: "https://orcid.org/0000-0001-7992-5046"
+references:
+  - type: article
+    title: "Simulation of damage-induced wave propagation in composites using knowledge-embedded generative adversarial networks for structural health monitoring"
+    authors:
+      - family-names: Abbassi
+        given-names: Abderrahim
+      - family-names: Römgens
+        given-names: Niklas
+      - family-names: Grießmann
+        given-names: Tanja
+      - family-names: Rolfes
+        given-names: Raimund
+    journal: "Structural Health Monitoring"
+    volume: 25
+    issue: "6"
+    start: 4397
+    end: 4419
+    year: 2026
+    month: 11
+    doi: "10.1177/14759217251377871"
+  - type: software
+    title: "KE-GAN: knowledge-embedded generative adversarial network for guided-wave data generation"
+    authors:
+      - family-names: Abbassi
+        given-names: Abderrahim
+    repository-code: "https://github.com/abbassi95/KE-GAN"
+  - type: software
+    title: "condinv-gan"
+    authors:
+      - family-names: Abbassi
+        given-names: Abderrahim
+    repository-code: "https://github.com/abbassi95/condinv-gan"

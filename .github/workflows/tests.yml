@@ -10,11 +10,38 @@ jobs:
       matrix:
         python: ["3.10", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: pip install "torch>=2.1,!=2.16.0" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e .[test]
       - run: pytest
       - run: python examples/design_cells.py
+
+  # a normal installation has to work without the repository
+  wheel:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install build "torch>=2.1,!=2.16.0" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: python -m build --wheel --outdir "$RUNNER_TEMP/dist"
+      - run: pip install "$RUNNER_TEMP"/dist/*.whl
+      - name: Design cells and start the demo outside the repository
+        working-directory: ${{ runner.temp }}
+        run: |
+          inverse-cells design k11=0.45 vf=:0.6 --method library foam generator generator_disc --calls 3 --candidates 2
+          inverse-cells demo --port 8140 &
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8140/api/info > info.json && break; sleep 1; done
+          python -c "import json; assert len(json.load(open('info.json'))['methods']) == 4"
+          curl -sf http://127.0.0.1:8140/ | grep -q "<title>"
