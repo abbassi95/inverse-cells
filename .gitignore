@@ -5,6 +5,7 @@ build/
 dist/
 .venv/
 *.resume
+logs/
 
 # local notes, logs and scripts that only served the development
 local/

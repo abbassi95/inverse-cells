@@ -47,7 +47,7 @@ The error in this repository is the root mean square of the property errors, eac
 ## Installation
 
 ```
-git clone <address of this repository>
+git clone https://github.com/abbassi95/inverse-cells.git
 cd inverse-cells
 pip install -e .
 ```

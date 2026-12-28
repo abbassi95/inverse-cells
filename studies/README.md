@@ -5,6 +5,7 @@ main folder of the repository. All results of our runs are stored in `results`, 
 
 | script | purpose | needs the full library |
 |---|---|---|
+| `run_all.py` | runs the complete comparison in the right order | computes it if missing |
 | `check_reproduction.py` | repeats a part of S2 and compares it with the stored results | optional |
 | `build_library.py` | computes the library with 262,144 cells | writes it |
 | `tune.py`, then `tune_long.py`, `tune_smooth.py` | settings of the optimiser on development requests | yes |
@@ -23,3 +24,34 @@ The studies S1 to S5 take the part as an argument, for example `python studies/s
 The seeds 1 and 2 of the ten-property generators are not in the repository, see [data/README.md](../data/README.md). Without them the scripts run with seed 0 only.
 
 On the same GPU and software, `check_reproduction.py` gave the stored errors for every request. With other hardware or PyTorch versions small differences are expected.
+
+## Repeating the complete comparison
+
+A CUDA GPU is needed. On a Quadro RTX 5000 Max-Q (16 GB) the designs of S1, S2, S3 and S5 took about 2.1 hours without the evaluation, and the surrogate models of S4 about 1.2 hours.
+Training takes about 40 minutes for each missing generator.
+
+1. Work in a copy or on a new branch, because the scripts overwrite `results` and `figures`.
+2. Install the package: CUDA version of PyTorch, then `pip install -e .[studies,test]`.
+3. Provide the large files listed in [data/README.md](../data/README.md). If you have the original `library.npz` and the generator seeds 1 and 2, copy them into `data`
+   and compare the SHA-256 sums. Files that are missing are computed in the first step.
+4. Run everything in the right order:
+
+```
+python studies/run_all.py --list       # shows the commands without running them
+python studies/run_all.py              # runs them, one after the other
+```
+
+Single groups can be chosen, for example `python studies/run_all.py s2 tables`. The output of each step is written to `logs`, and finished steps are skipped after an interruption.
+The settings in `results/tune.json` are read by S1 to S5, so `tune` has to come first if it is repeated. The videos are made separately with `python studies/mp4.py passes sweep` (Windows).
+
+5. Compare with the stored results: `git diff results/summary.md results/summary_all.md`.
+
+What to expect:
+
+| starting point | result |
+|---|---|
+| original library and generators, same GPU and software | the same errors in the parts that were repeated |
+| original files, other GPU or PyTorch version | small differences |
+| new library or newly trained generators | other random numbers and networks, so only the conclusions can be compared |
+
+The random requests are drawn on the GPU and depend on its random number generator. The stored results come from a Quadro RTX 5000 Max-Q (16 GB) with PyTorch 2.14.1 and CUDA 12.6.

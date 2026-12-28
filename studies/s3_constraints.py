@@ -15,7 +15,7 @@ CASES = {
     "all twelve": lambda v: {n: v[n] for n in NAMES + P},
 }
 L, rules = Library.load("data/library.npz"), Rules()
-assert all(n in L.names for n in P), "run studies/label_permeability.py first"
+assert all(n in L.names for n in P), "the library has no permeability, see studies/build_library.py"
 T = {f: dict(zip(NAMES + P, t.T)) for f, t in requests(NAMES + P, rules=rules).items()}
 part, out = sys.argv[1], {}
 gens = generators(KINDS[part])
