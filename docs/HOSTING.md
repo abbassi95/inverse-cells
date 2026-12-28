@@ -37,6 +37,6 @@ The README of the Space needs `sdk: docker` and `app_port: 7860` in its header.
 
 ## Before an online version
 
-- Choose a licence. A public Space shows the code and the trained generators.
+- A public Space shows the code and the trained generators, so the repository should be public first.
 - Limit the effort per visitor. The server already limits a request to 65 solver calls, 12 candidates and 100 kB, but not the number of requests.
 - Test on the target hardware with several visitors at the same time.

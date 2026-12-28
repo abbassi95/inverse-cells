@@ -4,6 +4,7 @@ type: software
 title: "InverseCells: Physics-Guided Generative Design of Material Microstructures"
 abstract: "Inverse design of periodic two-phase cells for requested heat conduction, stiffness, solid share and permeability, with gradient optimisation and with a trained generator that receives feedback from the physics solver."
 version: 0.1.0
+license: MIT
 repository-code: "https://github.com/abbassi95/inverse-cells"
 keywords:
   - inverse design

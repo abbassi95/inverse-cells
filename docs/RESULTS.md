@@ -111,4 +111,4 @@ The curves include all requests.
 - Foam and optimisation is the choice without preparation. In the start study it needed two to four times as many calls for the same error.
 - A new set of properties or a new material contrast requires new labels for the library, or a new training for the generator.
 
-The preparation costs are similar: 262,144 solver calls for the library, about 192,000 for the training of one generator, plus 37 to 46 minutes on the GPU used here.
+The comparisons use an equal number of solver calls per design and leave out the preparation: 262,144 solver calls for the library, about 192,000 for the training of one generator, which took 37 to 46 minutes on the GPU used here, and none for foam and optimisation.

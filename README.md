@@ -7,7 +7,8 @@ in both directions, like the cells of a foam or a printed lattice. A physics sol
 ![Four different designs for one request, from random foams to the finished cells, with heat flux and strain energy](figures/opening.gif)
 
 The four designs above were made for the same ten properties by the trained generator, with nine solver calls each. The same tool also designs by conventional optimisation,
-and both ways are compared at equal cost. [Video](figures/opening.mp4), [other formats](figures/README.md).
+and both ways are compared at an equal number of physics solver calls. The preparation before the first design differs and is
+listed under [Method](#method). The request was selected for illustration. Only the cells after each solver call are computed designs, the frames between them are interpolated. [Video](figures/opening.mp4), [other formats](figures/README.md).
 
 This is a two-dimensional research prototype with linear physics. The solvers were checked against analytical and published references,
 not against experiments. See [Limitations](#limitations).
@@ -55,7 +56,8 @@ sensitivities. The discriminator is only used during the training. It compares s
 | Slow flow | permeability along x and y (log10) | spectral, the solid is a strong drag |
 | none | solid share (vf) | mean |
 
-One solver call gives the properties and the sensitivities of one cell. All costs are given in solver calls per design.
+One solver call gives the properties and the sensitivities of one cell. All comparisons use the number of solver calls per design. Preparation is not included: labelling the full library took 262,144 solver calls,
+training one generator about 192,000 solver calls and 37 to 46 minutes on the GPU used here, and foam and optimisation needs none.
 Rules such as "one connected piece" and "no features under 3 pixels" are applied to the cell before the solver sees it, so the final cell fulfils them.
 The error is the root mean square of the property errors, each divided by the standard deviation of that property in the library.
 
@@ -133,7 +135,7 @@ for name in ("library", "generator_disc"):
 ```
 
 New conditions and solvers are added as one class, see [docs/EXTENDING.md](docs/EXTENDING.md) and [examples/add_condition.py](examples/add_condition.py).
-The next animation uses gradient optimisation to follow a request that changes slowly ([video](figures/sweep.mp4)).
+The next animation uses gradient optimisation to follow a request that changes slowly ([video](figures/sweep.mp4)). The frames between the computed cells are interpolated here as well.
 
 ![The structure follows the requested heat conduction](figures/sweep.gif)
 
@@ -207,7 +209,7 @@ Please cite the software with the data in [CITATION.cff](CITATION.cff). There is
 
 ## License
 
-No license has been chosen yet. Until then the code and data may not be reused without permission of the author.
+The code, the trained generators, the library and the results are released under the [MIT License](LICENSE).
 
 ## References
 
