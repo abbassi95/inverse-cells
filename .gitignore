@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+*.resume
+
+# local notes, logs and scripts that only served the development
+local/
+
+# large files, see data/README.md
+data/library.npz
+data/db_*.pt
+data/feedback_1.pt
+data/feedback_2.pt
+data/feedback_disc_1.pt
+data/feedback_disc_2.pt
+data/*.json

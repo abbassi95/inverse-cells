@@ -1,0 +1,37 @@
+{
+ "random": {
+  "ellipses": 0.10808228701353073,
+  "struts": 0.16018295288085938,
+  "training_families": 0.03029186837375164
+ },
+ "optimisation": {
+  "ellipses": 0.11898936331272125,
+  "struts": 0.1653304100036621,
+  "training_families": 0.04999459534883499
+ },
+ "feedback": {
+  "ellipses": 0.1307697892189026,
+  "struts": 0.17132022976875305,
+  "training_families": 0.04476277902722359
+ },
+ "feedback_disc": {
+  "ellipses": 0.11186111718416214,
+  "struts": 0.1535700559616089,
+  "training_families": 0.044191062450408936
+ },
+ "half random, half optimisation": {
+  "ellipses": 0.09525618702173233,
+  "struts": 0.17215028405189514,
+  "training_families": 0.03397837281227112
+ },
+ "half random, half feedback": {
+  "ellipses": 0.1118571013212204,
+  "struts": 0.16850903630256653,
+  "training_families": 0.03365448862314224
+ },
+ "half random, half feedback_disc": {
+  "ellipses": 0.09273766726255417,
+  "struts": 0.1533656120300293,
+  "training_families": 0.0337718240916729
+ }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inverse-cells"
+version = "0.1.0"
+description = "Physics-guided inverse design of periodic two-phase cells by optimisation and by a trained generator"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Abderrahim Abbassi" }]
+dependencies = ["torch>=2.1,!=2.16.0", "numpy", "scipy", "pillow"]
+
+[project.optional-dependencies]
+studies = ["matplotlib"]
+test = ["pytest"]
+
+[project.scripts]
+inverse-cells = "invcells.cli:main"
+
+[tool.setuptools]
+packages = ["invcells"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

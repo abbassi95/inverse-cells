@@ -1,0 +1,34 @@
+{
+ "random": {
+  "seconds": 93.43524551391602,
+  "cells": 32768,
+  "bins": 2566,
+  "gap_ellipses": 0.3270915746688843,
+  "gap_struts": 0.5477070808410645,
+  "gap_training_families": 0.2273818403482437
+ },
+ "optimisation": {
+  "seconds": 58.75148344039917,
+  "cells": 32768,
+  "bins": 2066,
+  "gap_ellipses": 0.3790169656276703,
+  "gap_struts": 0.44025641679763794,
+  "gap_training_families": 0.30747920274734497
+ },
+ "feedback": {
+  "seconds": 79.36776041984558,
+  "cells": 32768,
+  "bins": 2092,
+  "gap_ellipses": 0.3633573651313782,
+  "gap_struts": 0.5021107792854309,
+  "gap_training_families": 0.2962479293346405
+ },
+ "feedback_disc": {
+  "seconds": 79.04285860061646,
+  "cells": 32768,
+  "bins": 2079,
+  "gap_ellipses": 0.36879879236221313,
+  "gap_struts": 0.5225147604942322,
+  "gap_training_families": 0.2962511479854584
+ }
+}
