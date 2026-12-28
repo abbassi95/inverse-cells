@@ -7,6 +7,8 @@ changing subsets and limits.
 
 ![Errors of the generator relative to the library](../figures/verdicts.png)
 
+Filled symbols are the main tables with 95 % intervals, open symbols include the requests described below.
+
 After the runs we found that the connectivity rule turns 43 % of the ellipse cells and 14 % of the strut cells into something else than intended,
 often a single island. Requests derived from them are of little practical use. The numbers below leave them out.
 See [LIMITATIONS.md](LIMITATIONS.md#excluded-requests) for both versions side by side. This choice was made after seeing the results. It makes the generator look worse on ellipses, and with all requests
@@ -31,12 +33,14 @@ Each method designed 16 cells per request. Counted are the cells with an error o
 | generator | 13.9 | 12.1 | 14.4 | 13.3 |
 | generator with discriminator | 13.6 | 15.8 | 14.2 | 16.0 |
 
+![Different valid designs of 16](../figures/diversity.png)
+
 With the 3-pixel rule and 9 calls the numbers are 7.7 and 10.1 for the library and 11.8 and 14.4 for the generator with discriminator.
-On ellipses the library has at least one valid cell for slightly more requests (93 % against 90 % at 9 calls). With all requests included, the difference on ellipses at 9 calls is a tie.
+On ellipses the library has at least one valid cell for slightly more requests (93 % against 90 % at 9 calls). With all requests included, the difference on ellipses at 9 calls is a tie (9.8 against 10.3), and with the 3-pixel rule it stays just under 20 % (7.9 against 9.5). On struts the generator with discriminator is ahead in every case.
 
-![Six designs per method for one request](../figures/gallery.png)
+![Five designs per method for one request](../figures/gallery.png)
 
-The six columns are different designs for the same ten properties, with 17 calls each. This is one example; the table above gives the averages.
+The five columns are different designs for the same ten properties, with 17 calls each. This is one example; the table above gives the averages.
 
 ## Geometry
 

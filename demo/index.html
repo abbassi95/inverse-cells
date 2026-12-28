@@ -2,300 +2,377 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inverse cells</title>
+<title>InverseCells</title>
 <style>
 :root {
-  --plate: #dfe5e8; --sheet: #f7f9fa; --ink: #15242d; --muted: #4f626d; --line: #b9c5cb; --steel: #2b3f4b;
+  --plate: #e3e9ec; --sheet: #f7f9fa; --ink: #15242d; --muted: #4a5f6a; --line: #b9c5cb; --steel: #2b3f4b;
   --library: #c9500f; --foam: #007a62; --generator: #1f6fd0; --generator_disc: #6a4ce2; --bad: #b3261e;
-  font: 15px/1.4 Bahnschrift, "DIN Alternate", "Barlow", "Segoe UI", sans-serif; color: var(--ink); background: var(--plate);
+  font: 16px/1.45 Bahnschrift, "DIN Alternate", "Barlow", "Segoe UI", sans-serif; color: var(--ink); background: var(--plate);
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: 348px minmax(380px, 1fr) 400px; }
-h1 { font-size: 25px; font-weight: 600; font-stretch: 85%; margin: 0 0 4px; line-height: 1.1; }
-h2 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+body { margin: 0; display: grid; grid-template-columns: 372px minmax(0, 1fr); min-height: 100vh; }
+h1 { font-size: 30px; font-weight: 600; margin: 0 0 6px; line-height: 1.1; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
 p { margin: 0; color: var(--muted); }
 button, select, input { font: inherit; color: inherit; }
-button { background: none; border: 1px solid var(--steel); border-radius: 3px; padding: 5px 12px; cursor: pointer; }
-button:hover { background: #fff; }
-button.main { background: var(--steel); color: #fff; }
+button { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--steel); }
+button[aria-pressed=true] { background: var(--steel); border-color: var(--steel); color: #fff; }
+button.main { background: var(--steel); border-color: var(--steel); color: #fff; padding: 9px 18px; width: 100%; font-size: 17px; }
 button.main:hover { background: var(--ink); }
 :focus-visible { outline: 2px solid var(--generator); outline-offset: 2px; }
-aside { background: var(--sheet); padding: 20px; }
-#request { border-right: 1px solid var(--line); }
-#compare { border-left: 1px solid var(--line); }
-.actions { display: flex; gap: 8px; margin: 14px 0 6px; }
+summary { cursor: pointer; padding: 6px 0; }
+#request { background: var(--sheet); border-right: 1px solid var(--line); padding: 22px 22px 40px; }
+#request section { margin-top: 22px; }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; }
 
-.prop { padding: 7px 0 5px; }
-.prop header { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-.prop select { border: 0; background: none; color: var(--muted); padding: 2px 0; font-size: 14px; max-width: 98px; }
-.prop .num { width: 62px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: right; font-variant-numeric: tabular-nums; }
+.prop { padding: 8px 0 7px; }
+.prop header { display: flex; align-items: baseline; gap: 6px; }
 .prop label { flex: 1; }
+.prop select { border: 0; background: none; color: var(--muted); padding: 2px 0; font-size: 15px; max-width: 98px; }
+.prop .num { width: 66px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: right; font-variant-numeric: tabular-nums; }
 .prop.free label { color: var(--muted); }
-.track { position: relative; height: 22px; }
+.track { position: relative; height: 24px; }
 .track input { position: absolute; inset: 0; width: 100%; margin: 0; appearance: none; background: none; }
 .track input::-webkit-slider-runnable-track { height: 3px; background: var(--line); }
 .track input::-moz-range-track { height: 3px; background: var(--line); }
-.track input::-webkit-slider-thumb { appearance: none; width: 4px; height: 18px; margin-top: -8px; background: var(--ink); border: 0; border-radius: 1px; box-shadow: 0 0 0 7px transparent; }
-.track input::-moz-range-thumb { width: 4px; height: 18px; background: var(--ink); border: 0; border-radius: 1px; }
-.track i { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--sheet); background: var(--mark, var(--generator)); pointer-events: none; transition: left .25s; }
-.free .track, .free .num { display: none; }
-.key { display: flex; gap: 16px; font-size: 14px; color: var(--muted); margin: 6px 0; }
-.key b { display: inline-block; vertical-align: -2px; margin-right: 6px; }
-.key .t { width: 4px; height: 14px; background: var(--ink); }
-.key .a { width: 11px; height: 11px; border-radius: 50%; background: var(--mark, var(--generator)); }
+.track input::-webkit-slider-thumb { appearance: none; width: 5px; height: 20px; margin-top: -9px; background: var(--ink); border: 0; border-radius: 1px; }
+.track input::-moz-range-thumb { width: 5px; height: 20px; background: var(--ink); border: 0; border-radius: 1px; }
+.track i { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 1.5px solid var(--sheet); background: var(--c); pointer-events: none; transition: left .25s; }
+.got { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; font-variant-numeric: tabular-nums; min-height: 20px; }
+.got span::before, .key b { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 5px; }
+.free .track, .free .num, .free .got { display: none; }
+.key { font-size: 14px; color: var(--muted); display: flex; gap: 16px; }
+.key b.t { width: 5px; height: 14px; border-radius: 1px; background: var(--ink); vertical-align: -2px; }
+.options { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+.options select { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
+.options input { width: 17px; height: 17px; accent-color: var(--steel); }
 
-main { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-#stage { position: relative; width: 100%; max-width: min(100%, calc(100vh - 210px)); aspect-ratio: 1; margin: 0 auto; }
-#stage canvas { width: 100%; height: 100%; display: block; }
-#stage::after { content: ""; position: absolute; left: 25%; top: 25%; width: 50%; height: 50%; border: 1.5px dashed var(--ink); opacity: .45; pointer-events: none; }
-.bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; }
-.bar select { background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; }
-.bar input[type=range] { width: 190px; accent-color: var(--steel); }
-#ramp { width: 90px; height: 10px; }
-#caption { text-align: center; min-height: 21px; font-variant-numeric: tabular-nums; }
-
-.methods label { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
-.methods input { accent-color: var(--c); width: 16px; height: 16px; }
-.swatch { width: 14px; height: 4px; background: var(--c); }
-.options { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 10px 0 14px; align-items: center; }
-.options select { background: none; border: 1px solid var(--line); border-radius: 3px; padding: 2px 4px; }
-.group { margin-top: 14px; }
-.group header { display: flex; justify-content: space-between; gap: 8px; border-top: 3px solid var(--c); padding-top: 4px; font-size: 14px; }
-.group header span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
-.cells { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 6px; }
-.cells button { padding: 2px; border: 2px solid transparent; border-radius: 2px; font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.cells button[aria-pressed=true] { border-color: var(--c); background: #fff; }
+main { padding: 22px 26px 40px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.methods label { display: flex; align-items: center; gap: 7px; }
+.methods input { accent-color: var(--c); width: 17px; height: 17px; }
+#kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+#load { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+#scale { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+#cards { display: grid; gap: 18px; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); max-width: calc(var(--n, 2) * 560px); }
+.card { background: var(--sheet); border-top: 5px solid var(--c); padding: 12px 14px 14px; min-width: 0; }
+.card h2 { margin: 0; }
+.card .how { font-size: 15px; min-height: 44px; }
+.stage { position: relative; aspect-ratio: 1; margin: 8px 0; }
+.stage canvas { width: 100%; height: 100%; display: block; }
+.stage::after { content: ""; position: absolute; left: 25%; top: 25%; width: 50%; height: 50%; border: 1.5px dashed var(--ink); opacity: .45; pointer-events: none; }
+.read { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+.read strong { font-size: 21px; font-weight: 600; }
+.cells { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 8px 0; }
+.cells button { padding: 2px; border: 2px solid transparent; border-radius: 3px; background: none; font-size: 14px; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cells button:hover { border-color: var(--line); }
+.cells button[aria-pressed=true] { border-color: var(--c); background: #fff; color: var(--ink); }
 .cells canvas { width: 100%; aspect-ratio: 1; display: block; image-rendering: pixelated; }
-#chart { width: 100%; height: 220px; margin-top: 6px; display: block; }
-#chart text { font-size: 12px; fill: var(--muted); }
-#tip { min-height: 20px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-#status { font-size: 14px; }
-#status.bad { color: var(--bad); }
-.busy #stage canvas { opacity: .75; }
-@media (max-width: 1180px) { body { grid-template-columns: 330px 1fr; } #compare { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); } }
-@media (max-width: 760px) { body { display: block; } main { padding: 16px; } #stage { max-width: 100%; } }
+.card footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
+.busy #cards { opacity: .55; }
+#steps { flex: 1; min-width: 160px; max-width: 420px; accent-color: var(--steel); }
+#caption { font-variant-numeric: tabular-nums; }
+#verdict { font-size: 18px; min-height: 26px; color: var(--ink); }
+#verdict.bad { color: var(--bad); }
+#progress { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; background: var(--sheet); padding: 16px 18px; max-width: 1138px; }
+#chart { width: 100%; height: 270px; display: block; }
+#chart text { font-size: 14px; fill: var(--muted); }
+#progress p + p { margin-top: 10px; }
+#tip { color: var(--ink); min-height: 92px; font-variant-numeric: tabular-nums; }
+#notes { max-width: 1138px; }
+#notes p { max-width: 76ch; margin-bottom: 8px; }
+@media (max-width: 1500px) { #cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 980px) { body { display: block; } #request { border: 0; } #progress { grid-template-columns: 1fr; } main { padding: 18px; } }
+@media (max-width: 620px) { #cards, #cards.four { grid-template-columns: 1fr; } .card .how { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <aside id="request">
-  <h1>Inverse cells</h1>
-  <p>Set the properties you need. Each method designs repeating cells that should have them.</p>
-  <div class="actions"><button class="main" id="run">Design cells</button><button id="example">New example</button></div>
-  <div class="key"><span><b class="t"></b>requested</span><span><b class="a"></b>achieved</span></div>
-  <div id="props"></div>
+  <h1>InverseCells</h1>
+  <p>Say how a material should behave. The tool looks for small repeating structures of solid and pores that behave this way.</p>
+  <section>
+    <h2>Start with an example</h2>
+    <div class="examples" id="examples"></div>
+  </section>
+  <section>
+    <h2>Requested properties</h2>
+    <div class="key"><span><b class="t"></b>requested</span><span id="dots">dots: achieved by each method</span></div>
+    <div id="props"></div>
+    <details id="moreprops"><summary>More properties</summary><div id="props2"></div></details>
+  </section>
+  <section>
+    <h2>Rules and effort</h2>
+    <div class="options">
+      <label for="connected">Only one connected piece</label><input type="checkbox" id="connected" checked>
+      <label for="feature">No parts thinner than 3 pixels</label><input type="checkbox" id="feature">
+      <label for="calls">Solver calls per design</label><select id="calls"><option>5</option><option selected>9</option><option>17</option><option>33</option></select>
+      <label for="polish">Finish generator designs with optimisation</label><input type="checkbox" id="polish">
+    </div>
+  </section>
+  <section><button class="main" id="run">Design again with new starts</button></section>
 </aside>
 
 <main>
-  <div id="stage"><canvas id="view" width="1024" height="1024" role="img" aria-label="Selected structure, two by two cells"></canvas></div>
-  <div class="bar">
-    <label>Show <select id="field">
-      <option value="">structure</option><option value="flux">heat flux</option><option value="temperature">temperature</option>
-      <option value="strain">strain energy</option><option value="flow">flow speed in the pores</option></select></label>
-    <label id="loadbox">load <select id="load"><option value="0">along x</option><option value="1">along y</option><option value="2">shear</option></select></label>
-    <span id="scale" hidden>low <canvas id="ramp" width="90" height="10"></canvas> high</span>
-  </div>
-  <div class="bar">
-    <button id="play">Play passes</button>
-    <input type="range" id="step" min="0" max="8" value="8" aria-label="Pass"><span id="caption"></span>
-  </div>
+  <div class="row methods"><span>Compare</span><span class="row" id="methods"></span></div>
+  <p id="verdict" role="status">Loading</p>
+  <div class="row"><div id="kinds" role="group" aria-label="What to show"></div>
+    <label id="loadbox">direction <select id="load"><option value="0">x, horizontal</option><option value="1">y, vertical</option><option value="2">shear</option></select></label></div>
+  <div class="row"><p id="explain"></p><span id="scale">low <canvas id="ramp" width="110" height="12"></canvas> high</span></div>
+  <div id="cards"></div>
+  <div class="row"><button id="play">Play the design process</button><input type="range" id="steps" min="0" max="9" value="9" aria-label="Solver call"><span id="caption"></span></div>
+  <section id="progress">
+    <div><h2>Error after each solver call</h2><svg id="chart" role="img" aria-label="Error against solver calls for each method"></svg></div>
+    <div><p id="tip"></p>
+      <p>The error is the typical distance to the requested values, measured in the usual spread of each property. A design with an error up to 0.1 counts as valid.</p></div>
+  </section>
+  <section id="notes">
+    <details><summary>How do the methods work?</summary>
+      <p>All methods start from an existing structure and ask a physics solver for its properties and for the effect of every pixel on the error. One such question is a solver call. All methods get the same number.</p>
+      <p>Optimisation moves the structure along this effect. Its start is the closest cell of a library with known properties, or a random foam. The generator is a neural network that was trained to make the change itself. The version with discriminator was also trained to keep the shapes similar to foams.</p></details>
+    <details><summary>When is which method better?</summary>
+      <p>In our comparison, the generator with discriminator gave more different valid designs with 9 solver calls when all ten trained properties were requested. With 17 calls this held for one of two groups of requests.</p>
+      <p>When only some properties are requested, the library with optimisation was about twice as accurate. It is the default choice. Single requests on this page can turn out differently, and this page uses a smaller library than the comparison.</p></details>
+    <details><summary>What are the limits?</summary>
+      <p>The cells are two-dimensional with 64 x 64 pixels, and the pores have 2 % of the conductivity and stiffness of the solid. Values are relative to the solid. Nothing was built or measured. Some requests have no solution; then the closest cells are shown.</p></details>
+  </section>
 </main>
-
-<aside id="compare">
-  <h2>Methods</h2>
-  <div class="methods" id="methods"></div>
-  <div class="options">
-    <label for="calls">Solver calls per design</label><select id="calls"><option>5</option><option selected>9</option><option>17</option><option>33</option></select>
-    <label for="connected">Only one connected piece</label><input type="checkbox" id="connected" checked>
-    <label for="feature">Avoid features under 3 pixels</label><input type="checkbox" id="feature">
-    <label for="polish">Finish generator designs with optimisation</label><input type="checkbox" id="polish">
-  </div>
-  <h2>Error during the design</h2>
-  <svg id="chart" role="img" aria-label="Error against solver calls"></svg>
-  <div id="tip"></div>
-  <div id="groups"></div>
-  <p id="status" role="status" style="margin-top:14px"></p>
-</aside>
 
 <script>
 "use strict";
-const $ = id => document.getElementById(id), N = 64;
-const START = ["k11", "k22", "vf", "C11", "C22"];
-let info, props = {}, data = null, sel = { m: 0, c: 0 }, step = 0, ticket = 0, timer = 0, player = 0, seed = 0, fieldTicket = 0;
+const $ = id => document.getElementById(id), N = 64, M = 384;
+const FIRST = ["k11", "k22", "vf", "C11", "C22"];
+const HOW = { library: "Improves the closest cells of a library with known properties.", foam: "Improves random foams, without any preparation.",
+  generator: "A trained network changes random foams, guided by the solver.", generator_disc: "A trained network changes random foams, guided by the solver. It has learned to keep foam-like shapes." };
+const KINDS = { "": ["Structure", "Dark is solid, light are the pores. The dashed square is one cell, it repeats in both directions."],
+  flux: ["Heat flux", "Where the heat flows when one side is warmer. Bright parts carry the most heat."],
+  temperature: ["Temperature", "How the temperature rises across the material when heat flows through it."],
+  strain: ["Strain energy", "Which parts carry the load when the material is stretched or sheared. Bright parts are strained most."],
+  flow: ["Flow in the pores", "Speed of a slow fluid that is pushed through the pores."] };
+const EXAMPLES = {
+  "Conducts heat one way": { k11: ["least", 0.42], k22: ["most", 0.15], vf: ["most", 0.6] },
+  "Stiff and light": { C11: ["least", 0.24], C22: ["least", 0.24], vf: ["most", 0.5] },
+  "Exact in x and y": { k11: ["equal", 0.38], k22: ["equal", 0.2], C11: ["equal", 0.3], C22: ["equal", 0.13], vf: ["equal", 0.52] },
+  "All ten properties": 9, "Surprise me": null };
+let info, props = {}, data = null, picks = {}, step = 0, ticket = 0, timer = 0, player = 0, seed = 0, paint = 0, kind = "";
 
 const bits = s => { const b = atob(s), o = new Uint8Array(N * N); for (let i = 0; i < o.length; i++) o[i] = b.charCodeAt(i >> 3) >> (7 - (i & 7)) & 1; return o; };
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const num = v => Math.abs(v) < 0.1 && v !== 0 ? v.toFixed(3) : v.toFixed(2);
 const color = k => `var(--${k})`;
+const label = k => info.methods.find(m => m.key === k).label;
+const make = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 async function call(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
 }
-function say(t, bad) { $("status").textContent = t; $("status").className = bad ? "bad" : ""; }
+function say(t, bad) { $("verdict").textContent = t; $("verdict").className = bad ? "bad" : ""; }
 
 function buildProps() {
   for (const p of info.properties) {
-    const d = document.createElement("div"); d.className = "prop";
-    const sd = Math.max((p.high - p.low) / 200, 1e-4);
+    const d = make("div", "prop"), sd = Math.max((p.high - p.low) / 200, 1e-4);
     d.innerHTML = `<header><label for="n_${p.name}">${p.label}</label><select aria-label="${p.label}: kind of request">
       <option value="free">not set</option><option value="equal">equal to</option><option value="least">at least</option><option value="most">at most</option></select>
       <input class="num" id="n_${p.name}" type="number" step="${sd.toPrecision(1)}"></header>
-      <div class="track"><i hidden></i><input type="range" min="${p.low}" max="${p.high}" step="${sd}" aria-label="${p.label}"></div>`;
-    $("props").append(d);
-    const o = props[p.name] = { ...p, box: d, mode: d.querySelector("select"), num: d.querySelector(".num"), range: d.querySelector(".track input"), dot: d.querySelector("i") };
+      <div class="track"><input type="range" min="${p.low}" max="${p.high}" step="${sd}" aria-label="${p.label}"></div><div class="got"></div>`;
+    $(FIRST.includes(p.name) ? "props" : "props2").append(d);
+    const o = props[p.name] = { ...p, box: d, mode: d.querySelector("select"), num: d.querySelector(".num"), range: d.querySelector(".track input"), track: d.querySelector(".track"), got: d.querySelector(".got") };
     o.set = v => { o.value = v; o.range.value = v; o.num.value = num(v); };
     o.setMode = m => { o.mode.value = m; d.classList.toggle("free", m === "free"); };
-    o.set((p.low + p.high) / 2); o.setMode(START.includes(p.name) ? "equal" : "free");
-    o.range.oninput = () => { o.value = +o.range.value; o.num.value = num(o.value); later(); };
-    o.num.onchange = () => { const v = parseFloat(o.num.value); if (isFinite(v)) { o.set(v); later(); } else o.set(o.value); };
-    o.mode.onchange = () => { o.setMode(o.mode.value); later(); };
+    o.set((p.low + p.high) / 2); o.setMode("free");
+    o.range.oninput = () => { o.value = +o.range.value; o.num.value = num(o.value); changed(); };
+    o.num.onchange = () => { const v = parseFloat(o.num.value); if (isFinite(v)) { o.set(v); changed(); } else o.set(o.value); };
+    o.mode.onchange = () => { o.setMode(o.mode.value); changed(); };
   }
 }
-function later() { clearTimeout(timer); timer = setTimeout(run, 220); }
+function changed() { for (const b of $("examples").children) b.setAttribute("aria-pressed", false); later(); }
+function later() { // a CPU needs some seconds, so there the design starts on the button only
+  clearTimeout(timer);
+  if (info.device === "CPU") { $("run").textContent = "Design cells"; say("Request changed. Press Design cells."); } else timer = setTimeout(run, 250);
+}
+async function example(name) {
+  let e = EXAMPLES[name];
+  for (const b of $("examples").children) b.setAttribute("aria-pressed", b.textContent === name);
+  if (e === null || typeof e === "number") {
+    const r = await call("/api/example?" + (e ?? Math.floor(Math.random() * 1e6)));
+    e = Object.fromEntries(Object.entries(r.values).filter(([n]) => e === null ? FIRST.includes(n) : !n.startsWith("log")).map(([n, v]) => [n, ["equal", v]]));
+    $("moreprops").open = name === "All ten properties";
+  }
+  for (const [n, p] of Object.entries(props)) { p.setMode(e[n] ? e[n][0] : "free"); if (e[n]) p.set(e[n][1]); }
+  return run();
+}
 
 async function run() {
+  clearTimeout(timer);
   const targets = {}; for (const [n, p] of Object.entries(props)) if (p.mode.value !== "free") targets[n] = { mode: p.mode.value, value: p.value };
   const methods = [...document.querySelectorAll("#methods input:checked")].map(e => e.value);
   if (!Object.keys(targets).length) return say("Set at least one property to start a design.", true);
   if (!methods.length) return say("Tick at least one method.", true);
-  const t = ++ticket; document.body.classList.add("busy"); say("Designing");
+  const t = ++ticket; if (player) play(); document.body.classList.add("busy"); say("Designing");
   try {
     const r = await call("/api/design", { targets, methods, calls: +$("calls").value, candidates: 6, connected: $("connected").checked,
       feature: $("feature").checked, polish: $("polish").checked, seed });
     if (t !== ticket) return;
-    data = r; data.targets = targets;
-    sel = { m: r.results.reduce((a, q, i) => q.candidates[0].error < r.results[a].candidates[0].error ? i : a, 0), c: 0 };  // lowest error of all methods
-    step = r.results[sel.m].candidates[0].steps.length;
-    const best = Math.min(...r.results.map(q => q.candidates[0].error)), n = r.results.length * 6;
-    const time = r.results.reduce((a, q) => a + q.seconds, 0);
-    say(best > 0.35 ? "No method came close to this request. The values may exclude each other: relax one of them or set it to a limit."
-      : `${n} designs in ${time.toFixed(1)} s on ${info.device}.`, best > 0.35);
-    groups(); chart(); pick();
+    data = r; picks = {}; for (const q of r.results) picks[q.method] = 0;
+    step = r.results[0].calls; $("steps").max = step; $("steps").value = step; $("run").textContent = "Design again with new starts";
+    verdict(); cards(); chart(); draw();
   } catch (e) { if (t === ticket) say(e.message, true); }
   finally { if (t === ticket) document.body.classList.remove("busy"); }
 }
+function verdict() {
+  const best = data.results.map(q => [q.candidates[0].error, q.method]).sort((a, b) => a[0] - b[0]);
+  if (best[0][0] > 0.35) return say("No method came close. The requested values may exclude each other: relax one of them or turn it into a limit.", true);
+  if (best.length === 1) return say(`Best design: error ${best[0][0].toFixed(3)}.`);
+  const [a, b] = best, tie = b[0] - a[0] < 0.01 || b[0] < 1.1 * a[0];
+  say(tie ? `For this request the best designs are about equally close (error ${a[0].toFixed(3)} and ${b[0].toFixed(3)}).`
+    : `For this request the best design comes from: ${label(a[1]).toLowerCase()} (error ${a[0].toFixed(3)}, next method ${b[0].toFixed(3)}).`);
+}
+const grade = e => e <= 0.05 ? "very close" : e <= 0.1 ? "close" : e <= 0.3 ? "rough" : "not reached";
 
-const candidate = () => data.results[sel.m].candidates[sel.c];
-function groups() {
-  $("groups").replaceChildren(...data.results.map((q, m) => {
-    const g = document.createElement("div"); g.className = "group"; g.style.setProperty("--c", color(q.method));
-    g.innerHTML = `<header><span>${info.methods.find(e => e.key === q.method).label}</span><span title="Mean share of pixels that differ between two designs">designs differ by ${(100 * q.spread).toFixed(0)} %</span></header><div class="cells"></div>`;
-    q.candidates.forEach((c, i) => {
-      const b = document.createElement("button"); b.dataset.k = m + "," + i; b.title = "Error in library standard deviations";
-      b.setAttribute("aria-label", `Design ${i + 1}, error ${c.error.toFixed(3)}`);
-      const v = document.createElement("canvas"); v.width = v.height = N; const x = v.getContext("2d"), im = x.createImageData(N, N), a = bits(c.cell);
+function cards() {
+  const n = data.results.length; $("cards").style.setProperty("--n", n); $("cards").className = n > 2 ? "four" : "";
+  $("cards").replaceChildren(...data.results.map(q => {
+    const c = make("article", "card", `<h2>${label(q.method)}</h2><p class="how">${HOW[q.method] || ""}</p><div class="stage"><canvas width="768" height="768" role="img"></canvas></div>
+      <div class="read"><strong></strong><span></span></div><div class="cells" role="group" aria-label="Designs of this method"></div>
+      <footer><span>${q.different} of ${q.candidates.length} designs are valid and clearly different</span><button>Save cell</button></footer>`);
+    c.style.setProperty("--c", color(q.method)); c.dataset.m = q.method;
+    c.querySelector("footer span").title = "Valid: error up to 0.1. Different: at least 15 % of the pixels, after the best shift, mirror or turn.";
+    q.candidates.forEach((d, i) => {
+      const b = make("button"), v = make("canvas"); v.width = v.height = N; b.setAttribute("aria-label", `Design ${i + 1}, error ${d.error.toFixed(3)}`);
+      const x = v.getContext("2d"), im = x.createImageData(N, N), a = bits(d.cell);
       for (let j = 0; j < a.length; j++) im.data.set(a[j] ? [43, 63, 75, 255] : [255, 255, 255, 255], 4 * j);
-      x.putImageData(im, 0, 0); b.append(v, c.error.toFixed(3));
-      b.onclick = () => { sel = { m, c: i }; step = c.steps.length; pick(); chart(); };
-      g.lastElementChild.append(b);
+      x.putImageData(im, 0, 0); b.append(v, d.error.toFixed(2)); b.onclick = () => { picks[q.method] = i; chart(); draw(); };
+      c.querySelector(".cells").append(b);
     });
-    return g;
+    c.querySelector("footer button").onclick = () => save(q);
+    return c;
   }));
 }
-function pick() {
-  document.querySelectorAll(".cells button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === sel.m + "," + sel.c));
-  $("step").max = candidate().steps.length; $("step").value = step; draw();
+function save(q) {
+  const s = shown(q), a = bits(s.cell), rows = Array.from({ length: N }, (_, y) => a.slice(y * N, y * N + N).join(""));
+  const o = { method: q.method, solver_calls: q.calls, error: s.error, properties: Object.fromEntries(data.names.map((n, i) => [n, s.values[i]])), cell_1_is_solid: rows };
+  const l = make("a"); l.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" })); l.download = `cell_${q.method}.json`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
 }
 
 // The slider has one position per solver call and a last one for the best cell that was found.
-function shown() {
-  const c = candidate(), last = step >= c.steps.length;
+function shown(q) {
+  const c = q.candidates[picks[q.method]], last = step >= c.steps.length;
   return { cell: last ? c.cell : c.steps[step], values: last ? c.values : c.stepvalues[step], error: last ? c.error : c.errors[step], last };
 }
-let smoothCache = {};
-function smooth(cell) { // display only: the cell is shown four times finer with rounded pixel corners
-  if (smoothCache.key === cell) return smoothCache.v;
-  const a = bits(cell), M = 512, K = M / N, o = new Float32Array(M * M);
-  const b = new Float32Array(N * N);
+const cache = new Map();
+function smooth(cell) { // display only: finer pixels with rounded corners
+  if (cache.has(cell)) return cache.get(cell);
+  const a = bits(cell), K = M / N, o = new Float32Array(M * M), b = new Float32Array(N * N);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) s += a[((y + i + N) % N) * N + (x + j + N) % N] * (i ? 1 : 2) * (j ? 1 : 2); b[y * N + x] = 0.55 * s / 16 + 0.45 * a[y * N + x]; }
   for (let y = 0; y < M; y++) { const fy = (y + .5) / K - .5, y0 = Math.floor(fy), ty = fy - y0, r0 = ((y0 + N) % N) * N, r1 = ((y0 + 1) % N) * N;
     for (let x = 0; x < M; x++) { const fx = (x + .5) / K - .5, x0 = Math.floor(fx), tx = fx - x0, c0 = (x0 + N) % N, c1 = (x0 + 1) % N;
       const v = (b[r0 + c0] * (1 - tx) + b[r0 + c1] * tx) * (1 - ty) + (b[r1 + c0] * (1 - tx) + b[r1 + c1] * tx) * ty; o[y * M + x] = Math.min(1, Math.max(0, (v - .5) * 7 + .5)); } }
-  smoothCache = { key: cell, v: o }; return o;
+  if (cache.size > 80) cache.clear(); cache.set(cell, o); return o;
 }
 const INFERNO = [[0, 0, 4], [40, 11, 84], [101, 21, 110], [159, 42, 99], [212, 72, 66], [245, 125, 21], [250, 193, 39], [252, 255, 164]];
 const FLOW = [[226, 238, 244], [173, 212, 232], [104, 176, 219], [37, 125, 196], [12, 76, 145], [6, 38, 84]];
 const ramp = (R, t) => { const f = t * (R.length - 1), i = Math.min(R.length - 2, Math.floor(f)), u = f - i; return R[i].map((v, k) => v + (R[i + 1][k] - v) * u); };
 
-async function draw() {
-  if (!data) return;
-  const s = shown(), kind = $("field").value, load = +$("load").value, t = ++fieldTicket;
-  document.documentElement.style.setProperty("--mark", color(data.results[sel.m].method));
-  data.names.forEach((n, i) => { const p = props[n]; p.dot.hidden = false; p.dot.style.left = 100 * Math.min(1, Math.max(0, (s.values[i] - p.low) / (p.high - p.low))) + "%"; p.dot.title = "achieved " + num(s.values[i]); });
-  for (const n in props) if (!data.names.includes(n)) props[n].dot.hidden = true;
-  $("caption").textContent = (s.last ? "Final cell, " : `Call ${step + 1} of ${candidate().steps.length}, `) + `error ${s.error.toFixed(3)}`;
-  $("loadbox").hidden = !kind; $("load").options[2].hidden = kind !== "strain"; $("scale").hidden = !kind;
-  let f = null, reply = null;
-  if (kind) { try { reply = await call("/api/field", { cell: s.cell, kind, load: kind === "strain" ? load : Math.min(load, 1) }); f = bytes(reply.data); } catch (e) { return say(e.message, true); } if (t !== fieldTicket) return; }
-  const M = 512, a = smooth(s.cell), im = new ImageData(M, M), R = kind === "flow" ? FLOW : INFERNO, K = M / N;
+function structure(canvas, cell, k, load, reply) {
+  const f = reply && bytes(reply.data), a = smooth(cell), im = new ImageData(M, M), R = k === "flow" ? FLOW : INFERNO, K = M / N, T = Array.from({ length: 256 }, (_, i) => ramp(R, i / 255));
   const at = (y, x) => f[((y + N) % N) * N + (x + N) % N] / 255;
-  const paint = shift => { for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
-    const i = y * M + x, solid = a[i]; let A = [43, 63, 75], B = [250, 252, 253];
+  const tile = shift => { for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+    const i = y * M + x, solid = a[i]; let A = [43, 63, 75], B = [252, 253, 254];
     if (f) {
       let v;
-      if (kind === "temperature") v = Math.min(1, Math.max(0, (reply.low + (reply.high - reply.low) * f[Math.floor(y / K) * N + Math.floor(x / K)] / 255 + shift + 0.5) / 2));
+      if (k === "temperature") v = Math.min(1, Math.max(0, (reply.low + (reply.high - reply.low) * f[Math.floor(y / K) * N + Math.floor(x / K)] / 255 + shift + 0.5) / 2));
       else { const fy = (y + .5) / K - .5, y0 = Math.floor(fy), ty = fy - y0, fx = (x + .5) / K - .5, x0 = Math.floor(fx), tx = fx - x0; v = (at(y0, x0) * (1 - tx) + at(y0, x0 + 1) * tx) * (1 - ty) + (at(y0 + 1, x0) * (1 - tx) + at(y0 + 1, x0 + 1) * tx) * ty; }
-      const c = ramp(R, v);
-      if (kind === "flow") B = c; else { A = c; if (kind === "temperature") B = c.map(q => .55 * q + .45 * 250); }
+      const c = T[Math.round(255 * v)];
+      if (k === "flow") B = c; else { A = c; if (k === "temperature") B = c.map(q => .55 * q + .45 * 250); }
     }
-    for (let k = 0; k < 3; k++) im.data[4 * i + k] = A[k] * solid + B[k] * (1 - solid); im.data[4 * i + 3] = 255;
+    for (let j = 0; j < 3; j++) im.data[4 * i + j] = A[j] * solid + B[j] * (1 - solid); im.data[4 * i + 3] = 255;
   }
-  const tile = new OffscreenCanvas(M, M); tile.getContext("2d").putImageData(im, 0, 0); return tile; };
+  const t = new OffscreenCanvas(M, M); t.getContext("2d").putImageData(im, 0, 0); return t; };
   // the temperature rises by one unit per cell along the load, all other fields repeat
-  const rising = kind === "temperature", tiles = rising ? [-1, 0, 1].map(paint) : [paint(0)];
-  const c = $("view").getContext("2d");
-  for (const y of [-1, 0, 1]) for (const x of [-1, 0, 1]) c.drawImage(tiles[rising ? (load ? y : x) + 1 : 0], 256 + M * x, 256 + M * y);
-  if (kind) { const r = $("ramp").getContext("2d"); for (let x = 0; x < 90; x++) { r.fillStyle = `rgb(${ramp(R, x / 89).map(Math.round)})`; r.fillRect(x, 0, 1, 10); } }
+  const rising = k === "temperature", tiles = rising ? [-1, 0, 1].map(tile) : [tile(0)], c = canvas.getContext("2d");
+  for (const y of [-1, 0, 1]) for (const x of [-1, 0, 1]) c.drawImage(tiles[rising ? (load ? y : x) + 1 : 0], M / 2 + M * x, M / 2 + M * y);
+}
+
+async function draw() {
+  if (!data) return;
+  const t = ++paint, k = kind, load = k === "strain" ? +$("load").value : Math.min(+$("load").value, 1), list = data.results.map(q => [q, shown(q)]);
+  let replies = [];
+  if (k) try { replies = await Promise.all(list.map(([, s]) => call("/api/field", { cell: s.cell, kind: k, load }))); } catch (e) { return say(e.message, true); }
+  if (t !== paint) return;
+  list.forEach(([q, s], i) => {
+    const c = document.querySelector(`[data-m=${q.method}]`), v = c.querySelector(".stage canvas");
+    structure(v, s.cell, k, load, replies[i]); v.setAttribute("aria-label", `${label(q.method)}, ${KINDS[k][0].toLowerCase()}, two by two cells`);
+    c.querySelector(".read strong").textContent = "error " + s.error.toFixed(3); c.querySelector(".read span").textContent = grade(s.error);
+    c.querySelectorAll(".cells button").forEach((b, j) => b.setAttribute("aria-pressed", j === picks[q.method]));
+  });
+  for (const [n, p] of Object.entries(props)) {
+    const i = data.names.indexOf(n); p.track.querySelectorAll("i").forEach(e => e.remove()); p.got.replaceChildren(); if (i < 0) continue;
+    for (const [q, s] of list) {
+      const d = make("i"), g = make("span"); for (const e of [d, g]) { e.style.setProperty("--c", color(q.method)); e.title = label(q.method); }
+      d.style.left = 100 * Math.min(1, Math.max(0, (s.values[i] - p.low) / (p.high - p.low))) + "%"; g.textContent = num(s.values[i]); p.track.append(d); p.got.append(g);
+    }
+  }
+  const n = data.results[0].calls;
+  $("caption").textContent = step >= n ? `Finished, best of ${n} solver calls` : `Solver call ${step + 1} of ${n}`;
   cursor();
+}
+function show(k) {
+  kind = k; for (const b of $("kinds").children) b.setAttribute("aria-pressed", b.dataset.k === k);
+  $("explain").textContent = KINDS[k][1]; $("loadbox").style.visibility = $("scale").style.visibility = k ? "" : "hidden";
+  $("load").options[2].hidden = k !== "strain"; if (k !== "strain" && $("load").value === "2") $("load").value = "0";
+  const r = $("ramp").getContext("2d"); for (let x = 0; x < 110; x++) { r.fillStyle = `rgb(${ramp(k === "flow" ? FLOW : INFERNO, x / 109).map(Math.round)})`; r.fillRect(x, 0, 1, 12); }
+  draw();
 }
 
 let sx, sy;
+const IDLE = "Thick lines: middle of the six designs, best so far. Thin lines: single designs. The dot is the design shown above.";
 function chart() {
-  const W = $("chart").clientWidth || 360, H = 220, L = 44, B = 34, T = 8, Q = 10, all = data.results.flatMap(q => q.candidates.flatMap(c => c.errors));
-  const n = candidate().steps.length, hi = Math.min(3, Math.max(...all)), lo = Math.max(0.005, Math.min(...all));
+  const W = $("chart").clientWidth || 700, H = 270, L = 46, B = 44, T = 10, Q = 14, all = data.results.flatMap(q => q.candidates.flatMap(c => c.errors));
+  const n = data.results[0].calls, hi = Math.min(3, Math.max(...all, .12)), lo = Math.max(0.005, Math.min(...all, .09));
   const a = Math.floor(Math.log10(lo) * 2) / 2, b = Math.ceil(Math.log10(hi) * 2) / 2;
   sx = i => L + (W - L - Q) * i / Math.max(n - 1, 1); sy = e => T + (H - T - B) * (b - Math.log10(Math.min(Math.max(e, 10 ** a), 10 ** b))) / (b - a);
-  let s = "";
-  for (const v of [.01, .03, .1, .3, 1, 3]) if (v >= 10 ** a * .99 && v <= 10 ** b * 1.01) s += `<line x1="${L}" x2="${W - Q}" y1="${sy(v)}" y2="${sy(v)}" stroke="#d6dee2"/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
-  for (let i = 0; i < n; i += Math.ceil(n / 9)) s += `<text x="${sx(i)}" y="${H - 18}" text-anchor="middle">${i + 1}</text>`;
-  s += `<text x="${(L + W) / 2}" y="${H - 3}" text-anchor="middle">solver calls per design</text>`;
+  let s = `<rect x="${L}" width="${W - Q - L}" y="${sy(.1)}" height="${sy(10 ** a) - sy(.1)}" fill="#e6ecef"/><text x="${L + 8}" y="${sy(10 ** a) - 8}">valid</text>`;
+  for (const v of [.01, .03, .1, .3, 1, 3]) if (v >= 10 ** a * .99 && v <= 10 ** b * 1.01) s += `<line x1="${L}" x2="${W - Q}" y1="${sy(v)}" y2="${sy(v)}" stroke="#d0d9dd"/><text x="${L - 7}" y="${sy(v) + 5}" text-anchor="end">${v}</text>`;
+  for (let i = 0; i < n; i += Math.ceil(n / 9)) s += `<text x="${sx(i)}" y="${H - 25}" text-anchor="middle">${i + 1}</text>`;
+  s += `<text x="${(L + W) / 2}" y="${H - 5}" text-anchor="middle">solver calls per design</text>`;
   const path = e => "M" + e.map((v, i) => sx(i).toFixed(1) + " " + sy(v).toFixed(1)).join("L");
-  for (const q of data.results) for (const c of q.candidates) s += `<path d="${path(c.errors)}" fill="none" stroke="${color(q.method)}" stroke-opacity=".22" stroke-width="1.2"/>`;
-  for (const q of data.results) { const m = q.candidates[0].errors.map((_, i) => { const v = q.candidates.map(c => Math.min(...c.errors.slice(0, i + 1))).sort((x, y) => x - y); return (v[2] + v[3]) / 2; }); q.median = m; s += `<path d="${path(m)}" fill="none" stroke="${color(q.method)}" stroke-width="2.4"/>`; }
-  $("chart").innerHTML = s + `<circle id="now" r="5" stroke="#fff" stroke-width="2"/>`;
-  $("chart").setAttribute("viewBox", `0 0 ${W} ${H}`);
-  $("tip").textContent = "Thick lines: median of the best so far. Thin lines: single designs.";
+  for (const q of data.results) for (const c of q.candidates) s += `<path d="${path(c.errors)}" fill="none" stroke="${color(q.method)}" stroke-opacity=".25" stroke-width="1.3"/>`;
+  for (const q of data.results) { q.median = q.candidates[0].errors.map((_, i) => { const v = q.candidates.map(c => Math.min(...c.errors.slice(0, i + 1))).sort((x, y) => x - y); return (v[2] + v[3]) / 2; }); s += `<path d="${path(q.median)}" fill="none" stroke="${color(q.method)}" stroke-width="3"/>`; }
+  for (const q of data.results) s += `<circle data-dot="${q.method}" r="6" fill="${color(q.method)}" stroke="#fff" stroke-width="2"/>`;
+  $("chart").innerHTML = s; $("chart").setAttribute("viewBox", `0 0 ${W} ${H}`); $("tip").textContent = IDLE; cursor();
 }
 function cursor() {
-  const c = candidate(), i = step >= c.steps.length ? c.errors.reduce((a, v, k) => v < c.errors[a] ? k : a, 0) : step, d = $("now");
-  if (!d) return; d.setAttribute("cx", sx(i)); d.setAttribute("cy", sy(c.errors[i])); d.setAttribute("fill", color(data.results[sel.m].method));
+  for (const q of data.results) {
+    const c = q.candidates[picks[q.method]], i = step >= c.steps.length ? c.errors.reduce((a, v, k) => v < c.errors[a] ? k : a, 0) : step, d = document.querySelector(`[data-dot=${q.method}]`);
+    if (d) { d.setAttribute("cx", sx(i)); d.setAttribute("cy", sy(c.errors[i])); }
+  }
 }
 $("chart").onmousemove = e => {
-  if (!data) return; const r = $("chart").getBoundingClientRect(), n = candidate().steps.length;
-  const i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - 44) / (r.width - 54) * (n - 1))));
-  $("tip").textContent = `After ${i + 1} calls: ` + data.results.map(q => `${info.methods.find(m => m.key === q.method).label.toLowerCase()} ${q.median[i].toFixed(3)}`).join(", ");
+  if (!data) return; const r = $("chart").getBoundingClientRect(), n = data.results[0].calls, i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - 46) / (r.width - 60) * (n - 1))));
+  $("tip").innerHTML = `After ${i + 1} solver call${i ? "s" : ""}:<br>` + data.results.map(q => `${label(q.method)}: ${q.median[i].toFixed(3)}`).join("<br>");
 };
-$("chart").onmouseleave = () => { $("tip").textContent = "Thick lines: median of the best so far. Thin lines: single designs."; };
+$("chart").onmouseleave = () => { $("tip").textContent = IDLE; };
 
 function play() {
-  if (player) { clearInterval(player); player = 0; $("play").textContent = "Play passes"; return; }
-  if (!data) return; const n = candidate().steps.length; step = 0; pick(); $("play").textContent = "Stop";
-  player = setInterval(() => { if (step >= n) return play(); step++; pick(); }, Math.max(90, 3600 / n));
+  if (player) { clearInterval(player); player = 0; $("play").textContent = "Play the design process"; return; }
+  if (!data) return; const n = data.results[0].calls; let busy = false; step = 0; $("steps").value = 0; draw(); $("play").textContent = "Stop";
+  player = setInterval(async () => { if (busy) return; if (step >= n) return play(); busy = true; $("steps").value = ++step; await draw(); busy = false; }, Math.max(120, 5000 / n));
 }
 $("play").onclick = play;
-$("step").oninput = () => { if (player) play(); step = +$("step").value; draw(); };
-$("field").onchange = () => { if ($("field").value !== "strain" && $("load").value === "2") $("load").value = "0"; draw(); };
+$("steps").oninput = () => { if (player) play(); step = +$("steps").value; draw(); };
 $("load").onchange = draw;
-$("run").onclick = () => { seed++; run(); };
-$("example").onclick = async () => { try { const e = await call("/api/example?" + Math.floor(Math.random() * 1e6)); for (const [n, v] of Object.entries(e.values)) if (props[n]) props[n].set(v); run(); } catch (x) { say(x.message, true); } };
-for (const i of ["calls", "connected", "feature", "polish"]) $(i).onchange = run;
+$("run").onclick = () => { if ($("run").textContent !== "Design cells") seed++; run(); };
+for (const i of ["calls", "connected", "feature", "polish"]) $(i).onchange = later;
+let wide = 0; addEventListener("resize", () => { clearTimeout(wide); wide = setTimeout(() => data && chart(), 150); });
 
 (async () => {
   try {
     info = await call("/api/info"); buildProps();
     const on = new Set(["library", info.methods.some(m => m.key === "generator_disc") ? "generator_disc" : "foam"]);
-    for (const m of info.methods) { const l = document.createElement("label"); l.style.setProperty("--c", color(m.key)); l.innerHTML = `<input type="checkbox" value="${m.key}" ${on.has(m.key) ? "checked" : ""}><span class="swatch"></span>${m.label}`; l.firstChild.onchange = run; $("methods").append(l); }
-    const e = await call("/api/example?4"); for (const [n, v] of Object.entries(e.values)) if (props[n]) props[n].set(v);
-    run();
+    for (const m of info.methods) { const l = make("label", "", `<input type="checkbox" value="${m.key}" ${on.has(m.key) ? "checked" : ""}>${m.label}`); l.style.setProperty("--c", color(m.key)); l.firstChild.onchange = later; $("methods").append(l); }
+    for (const [k, v] of Object.entries(KINDS)) { const b = make("button", "", v[0]); b.dataset.k = k; b.onclick = () => show(k); $("kinds").append(b); }
+    for (const n of Object.keys(EXAMPLES)) { const b = make("button", "", n); b.onclick = () => example(n).catch(e => say(e.message, true)); $("examples").append(b); }
+    show(""); await example("All ten properties");
   } catch (e) { say("The server did not answer: " + e.message, true); }
 })();
 </script>
